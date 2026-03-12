@@ -1,19 +1,15 @@
 <?php
-
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\MatkulController;
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
-*/
 
-Route::get('/matkul', [MatkulController::class, 'index']);
-Route::get('/', function () {
-    return view('welcome');
+Route::get('/', function () { return view('auth.login'); });
+Route::get('/login', function () { return view('auth.login'); })->name('login');
+Route::get('/register', function () { return view('auth.register'); });
+
+Route::middleware([])->group(function() {
+    Route::get('/dashboard', function () { return view('dashboard'); });
+    Route::get('/profil', function () { return view('profil.index'); });
+    Route::get('/krs', function () { return view('krs.index'); });
+    Route::get('/khs', function () { return view('khs.index'); });
+    Route::get('/jadwal', function () { return view('jadwal.index'); });
+    Route::get('/matkul', function () { return view('matkul.index'); });
 });
